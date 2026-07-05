@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do You Love Me? 💕</title>
+  <meta name="description" content="A cute love proposal page">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 25%, #f48fb1 50%, #f06292 75%, #ec407a 100%);
+      font-family: 'Outfit', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating Hearts Background */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -60px;
+      font-size: 24px;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.6;
+      }
+      50% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    /* Sparkle particles */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      animation: sparkleAnim 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sparkleAnim {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Main Card */
+    .proposal-card {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 30px;
+      padding: 50px 40px;
+      text-align: center;
+      z-index: 10;
+      position: relative;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(233, 30, 99, 0.25),
+                  0 0 100px rgba(255, 255, 255, 0.1) inset;
+      animation: cardEntry 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      opacity: 0;
+      transform: scale(0.5) translateY(40px);
+    }
+
+    @keyframes cardEntry {
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .big-heart {
+      font-size: 80px;
+      animation: heartbeat 1.2s ease-in-out infinite;
+      display: inline-block;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 20px rgba(233, 30, 99, 0.5));
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.15); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.1); }
+    }
+
+    .proposal-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(233, 30, 99, 0.4);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .proposal-question {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 40px;
+      text-shadow: 0 2px 8px rgba(233, 30, 99, 0.3);
+    }
+
+    /* Buttons */
+    .buttons-container {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+      min-height: 70px;
+      position: relative;
+    }
+
+    .btn {
+      padding: 16px 48px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #e91e63, #c2185b);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(233, 30, 99, 0.5);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.12);
+      box-shadow: 0 12px 40px rgba(233, 30, 99, 0.7);
+      background: linear-gradient(135deg, #f06292, #e91e63);
+    }
+
+    .btn-yes:active {
+      transform: scale(1.05);
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.3);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      position: absolute;
+      transition: none;
+      user-select: none;
+      z-index: 20;
+    }
+
+    /* Celebration Screen */
+    .celebration {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 60%, #e91e63 100%);
+      z-index: 100;
+      animation: celebrationIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes celebrationIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .celebration.active {
+      display: flex;
+    }
+
+    .celebration-heart {
+      font-size: 120px;
+      animation: celebrationHeartbeat 0.8s ease-in-out infinite;
+      filter: drop-shadow(0 8px 30px rgba(233, 30, 99, 0.6));
+    }
+
+    @keyframes celebrationHeartbeat {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.2) rotate(-5deg); }
+      50% { transform: scale(1) rotate(0deg); }
+      75% { transform: scale(1.2) rotate(5deg); }
+    }
+
+    .celebration-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.5rem;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(233, 30, 99, 0.5);
+      margin-top: 20px;
+      animation: textPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+    }
+
+    .celebration-subtext {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 15px;
+      animation: textPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+    }
+
+    @keyframes textPop {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      top: -20px;
+      z-index: 101;
+      animation: confettiFall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Tooltip that appears after failed No attempts */
+    .tooltip {
+      position: absolute;
+      bottom: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-style: italic;
+      white-space: nowrap;
+      opacity: 0;
+      animation: tooltipFade 0.5s ease forwards;
+    }
+
+    @keyframes tooltipFade {
+      to { opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .proposal-card {
+        padding: 40px 25px;
+      }
+      .proposal-title {
+        font-size: 2.2rem;
+      }
+      .proposal-question {
+        font-size: 1.6rem;
+      }
+      .btn {
+        padding: 14px 36px;
+        font-size: 1rem;
+      }
+      .celebration-text {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts Background -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- Main Proposal Card -->
+  <div class="proposal-card" id="proposalCard">
+    <div class="big-heart">💖</div>
+    <h1 class="proposal-title">I Love You!</h1>
+    <p class="proposal-question">Do you love me? 🥺</p>
+    <div class="buttons-container" id="buttonsContainer">
+      <button class="btn btn-yes" id="btnYes" onclick="sayYes()">Yes 💕</button>
+      <button class="btn btn-no" id="btnNo">No 😢</button>
+    </div>
+  </div>
+
+  <!-- Celebration Screen -->
+  <div class="celebration" id="celebration">
+    <div class="celebration-heart">💕</div>
+    <h1 class="celebration-text">Yaaay! I Knew It! 🥰</h1>
+    <p class="celebration-subtext">I love you too, forever and always! 💖✨</p>
+  </div>
+
+  <script>
+    // ==================== FLOATING HEARTS ====================
+    const heartsContainer = document.getElementById('heartsContainer');
+    const heartEmojis = ['💕', '💖', '💗', '💓', '💝', '💘', '❤️', '🩷', '✨', '🌸'];
+
+    function createFloatingHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+      heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 16000);
+    }
+
+    // Create initial hearts
+    for (let i = 0; i < 15; i++) {
+      setTimeout(createFloatingHeart, i * 300);
+    }
+    setInterval(createFloatingHeart, 800);
+
+    // ==================== SPARKLES ====================
+    function createSparkle() {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = Math.random() * 100 + '%';
+      sparkle.style.top = Math.random() * 100 + '%';
+      sparkle.style.animationDelay = Math.random() * 3 + 's';
+      sparkle.style.width = (4 + Math.random() * 6) + 'px';
+      sparkle.style.height = sparkle.style.width;
+      heartsContainer.appendChild(sparkle);
+
+      setTimeout(() => sparkle.remove(), 6000);
+    }
+
+    for (let i = 0; i < 20; i++) {
+      setTimeout(createSparkle, i * 200);
+    }
+    setInterval(createSparkle, 500);
+
+    // ==================== EVASIVE NO BUTTON ====================
+    const btnNo = document.getElementById('btnNo');
+    const btnYes = document.getElementById('btnYes');
+    const buttonsContainer = document.getElementById('buttonsContainer');
+    const proposalCard = document.getElementById('proposalCard');
+
+    let noAttempts = 0;
+    const funnyMessages = [
+      "Hehe, can't catch me! 😜",
+      "Nice try! 😏",
+      "That's not the right answer! 💕",
+      "Try the other button! 🥰",
+      "You know you want to say Yes! 😘",
+      "I'm too fast for you! 💨",
+      "Just say Yes already! 🥺",
+      "Wrong button, darling! 💖",
+      "I'll keep running! 🏃‍♀️",
+      "The answer is Yes, trust me! ✨"
+    ];
+
+    function getRandomPosition() {
+      const card = proposalCard.getBoundingClientRect();
+      const btnRect = btnNo.getBoundingClientRect();
+      
+      const maxX = card.width - btnRect.width - 30;
+      const maxY = card.height - btnRect.height - 20;
+      
+      const x = Math.random() * maxX - maxX / 2;
+      const y = Math.random() * maxY - maxY / 2;
+
+      return { x, y };
+    }
+
+    function escapeButton() {
+      noAttempts++;
+      const pos = getRandomPosition();
+      
+      btnNo.style.transform = `translate(${pos.x}px, ${pos.y}px) rotate(${Math.random() * 30 - 15}deg)`;
+      
+      // Scale up the Yes button slightly with each attempt
+      const yesScale = Math.min(1 + noAttempts * 0.08, 1.8);
+      btnYes.style.transform = `scale(${yesScale})`;
+
+      // Show funny tooltip
+      const existingTooltip = document.querySelector('.tooltip');
+      if (existingTooltip) existingTooltip.remove();
+
+      const tooltip = document.createElement('div');
+      tooltip.className = 'tooltip';
+      tooltip.textContent = funnyMessages[noAttempts % funnyMessages.length];
+      buttonsContainer.appendChild(tooltip);
+
+      setTimeout(() => tooltip.remove(), 2000);
+    }
+
+    // Escape on hover (desktop)
+    btnNo.addEventListener('mouseenter', escapeButton);
+
+    // Escape on touch (mobile)
+    btnNo.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      escapeButton();
+    });
+
+    // Also escape on click just in case
+    btnNo.addEventListener('click', (e) => {
+      e.preventDefault();
+      escapeButton();
+    });
+
+    // ==================== YES BUTTON ====================
+    function sayYes() {
+      // Show celebration
+      const celebration = document.getElementById('celebration');
+      celebration.classList.add('active');
+
+      // Launch confetti
+      launchConfetti();
+
+      // Keep launching confetti
+      const confettiInterval = setInterval(launchConfetti, 600);
+      setTimeout(() => clearInterval(confettiInterval), 5000);
+    }
+
+    function launchConfetti() {
+      const colors = ['#e91e63', '#f06292', '#f48fb1', '#ff80ab', '#fff', '#ffeb3b', '#ff5722', '#9c27b0', '#673ab7', '#ff1744'];
+      const shapes = ['❤️', '💕', '💖', '✨', '🌸', '💗', '🎉', '🩷'];
+      
+      for (let i = 0; i < 25; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          
+          // Mix of emoji and colored shapes
+          if (Math.random() > 0.5) {
+            confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+            confetti.style.fontSize = (14 + Math.random() * 18) + 'px';
+            confetti.style.background = 'none';
+          } else {
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            confetti.style.width = (8 + Math.random() * 12) + 'px';
+            confetti.style.height = (8 + Math.random() * 12) + 'px';
+          }
+          
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+          confetti.style.animationDelay = Math.random() * 0.5 + 's';
+          
+          document.body.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 6000);
+        }, i * 40);
+      }
+    }
+  </script>
+</body>
+</html>
